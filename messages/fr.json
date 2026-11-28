@@ -9452,5 +9452,22 @@
   "work_confirmation_unavailable_label": "La confirmation est indisponible sur cette connexion.",
   "task_plan_path_label": "Chemin relatif",
   "task_plan_reference_label": "Référence",
-  "task_evidence_moreEffects_label": "Page suivante d’effets"
+  "task_evidence_moreEffects_label": "Page suivante d’effets",
+  "task_evidence_query_label": "Requête sur le code enregistré (expérimental)",
+  "task_evidence_query_description": "Intent a composé cette preuve. Ce n’est ni un contrôle indépendant, ni un examen, ni l’achèvement de la tâche.",
+  "task_evidence_queryCommit_label": "Commit source",
+  "task_evidence_queryTree_label": "Arborescence source",
+  "task_evidence_queryGeneration_label": "Génération dérivée",
+  "task_evidence_queryProvenance_label": "Origine",
+  "task_evidence_queryImportedSnapshot_label": "Instantané Git importé",
+  "task_evidence_queryCoverage_label": "Couverture",
+  "task_evidence_queryCoverageComplete_label": "Complète",
+  "task_evidence_queryCoverageIncomplete_label": "Incomplète",
+  "task_evidence_queryResults_label": "Résultats",
+  "task_evidence_queryTruncated_label": "Tronqués",
+  "task_evidence_queryNotTruncated_label": "Non tronqués",
+  "task_evidence_queryHits_label": "Occurrences de la requête",
+  "task_evidence_queryNoHits_description": "La requête n’a enregistré aucune occurrence.",
+  "task_evidence_queryTest_label": "Observation du test",
+  "task_evidence_queryExitCode_label": "Code de sortie : {exitCode}"
 }

@@ -9452,5 +9452,22 @@
   "work_confirmation_unavailable_label": "Über diese Verbindung ist keine Bestätigung verfügbar.",
   "task_plan_path_label": "Relativer Pfad",
   "task_plan_reference_label": "Verweis",
-  "task_evidence_moreEffects_label": "Nächste Effektseite"
+  "task_evidence_moreEffects_label": "Nächste Effektseite",
+  "task_evidence_query_label": "Abfrage des aufgezeichneten Codes (experimentell)",
+  "task_evidence_query_description": "Intent hat diesen Nachweis zusammengestellt. Er ist keine unabhängige Prüfung, kein Review und kein Aufgabenabschluss.",
+  "task_evidence_queryCommit_label": "Quell-Commit",
+  "task_evidence_queryTree_label": "Quellbaum",
+  "task_evidence_queryGeneration_label": "Abgeleitete Generation",
+  "task_evidence_queryProvenance_label": "Herkunft",
+  "task_evidence_queryImportedSnapshot_label": "Importierter Git-Snapshot",
+  "task_evidence_queryCoverage_label": "Abdeckung",
+  "task_evidence_queryCoverageComplete_label": "Vollständig",
+  "task_evidence_queryCoverageIncomplete_label": "Unvollständig",
+  "task_evidence_queryResults_label": "Ergebnisse",
+  "task_evidence_queryTruncated_label": "Gekürzt",
+  "task_evidence_queryNotTruncated_label": "Nicht gekürzt",
+  "task_evidence_queryHits_label": "Abfragetreffer",
+  "task_evidence_queryNoHits_description": "Die Abfrage hat keine Treffer aufgezeichnet.",
+  "task_evidence_queryTest_label": "Testbeobachtung",
+  "task_evidence_queryExitCode_label": "Exit-Code: {exitCode}"
 }

@@ -9452,5 +9452,22 @@
   "work_confirmation_unavailable_label": "此連線無法進行確認。",
   "task_plan_path_label": "相對路徑",
   "task_plan_reference_label": "參考",
-  "task_evidence_moreEffects_label": "下一頁效果"
+  "task_evidence_moreEffects_label": "下一頁效果",
+  "task_evidence_query_label": "已記錄程式碼查詢（實驗性）",
+  "task_evidence_query_description": "此證據由 Intent 組合而成。它不是獨立檢查、審查或工作完成。",
+  "task_evidence_queryCommit_label": "來源提交",
+  "task_evidence_queryTree_label": "來源樹",
+  "task_evidence_queryGeneration_label": "衍生代次",
+  "task_evidence_queryProvenance_label": "出處",
+  "task_evidence_queryImportedSnapshot_label": "匯入的 Git 快照",
+  "task_evidence_queryCoverage_label": "涵蓋範圍",
+  "task_evidence_queryCoverageComplete_label": "完整",
+  "task_evidence_queryCoverageIncomplete_label": "不完整",
+  "task_evidence_queryResults_label": "結果",
+  "task_evidence_queryTruncated_label": "已截斷",
+  "task_evidence_queryNotTruncated_label": "未截斷",
+  "task_evidence_queryHits_label": "查詢命中",
+  "task_evidence_queryNoHits_description": "查詢未記錄任何命中。",
+  "task_evidence_queryTest_label": "測試觀察",
+  "task_evidence_queryExitCode_label": "退出碼：{exitCode}"
 }

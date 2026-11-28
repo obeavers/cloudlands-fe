@@ -1,5 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { retainedRuns, retainedTurn } from '../../../test/fixtures/task-run-evidence';
+import {
+  retainedDerivedQuery,
+  retainedRuns,
+  retainedTurn,
+} from '../../../test/fixtures/task-run-evidence';
 import type { TaskEvidenceRun, TaskEvidenceRequest } from '$shared/types/task-run-evidence';
 vi.mock('./backend-transport', () => ({
   backendRequest: vi.fn(),
@@ -170,5 +174,85 @@ describe('bounded original task-run reads on the actual client boundary', () => 
     vi.mocked(backendRequest).mockResolvedValueOnce(oversized);
     await expect(readTaskEvidence(query)).rejects.toThrow('byte budget');
     expect(backendRequest).toHaveBeenCalledTimes(3);
+  });
+  it('keeps a retained derived query exactly as the run detail carries it', async () => {
+    vi.mocked(backendRequest).mockResolvedValue({
+      ...retainedTurn(),
+      derivedQuery: retainedDerivedQuery(),
+    });
+    expect(await readTaskEvidence(query)).toEqual({
+      ...retainedTurn(),
+      derivedQuery: retainedDerivedQuery(),
+    });
+  });
+  it('accepts a derived query at its documented hit and preview bounds', async () => {
+    const derivedQuery = retainedDerivedQuery();
+    // 1024 characters outside the Basic Multilingual Plane occupy 2048 UTF-16 units.
+    derivedQuery.hits = Array.from({ length: 20 }, (_, line) => ({
+      path: 'src/fees.js',
+      line,
+      preview: '\u{1d465}'.repeat(1024),
+    }));
+    vi.mocked(backendRequest).mockResolvedValue({ ...retainedTurn(), derivedQuery });
+    expect(await readTaskEvidence(query)).toEqual({ ...retainedTurn(), derivedQuery });
+  });
+  it('leaves the derived query undefined when the run retained no association', async () => {
+    vi.mocked(backendRequest).mockResolvedValue(retainedTurn());
+    const read = await readTaskEvidence(query);
+    expect(read.kind === 'run' ? read.derivedQuery : null).toBeUndefined();
+  });
+  it.each<[string, (value: ReturnType<typeof retainedDerivedQuery>) => unknown]>([
+    ['another authority', (value) => ({ ...value, authority: 'atomic-native-evidence' })],
+    ['another provenance', (value) => ({ ...value, provenance: 'nativeTaskIntent' })],
+    ['a native task linkage claim', (value) => ({ ...value, nativeTaskLinkage: true })],
+    [
+      'an abbreviated source commit',
+      (value) => ({
+        ...value,
+        source: { ...value.source, commit: value.source.commit.slice(0, 7) },
+      }),
+    ],
+    [
+      'a non-hex source tree',
+      (value) => ({ ...value, source: { ...value.source, tree: 'z'.repeat(40) } }),
+    ],
+    ['an undocumented field', (value) => ({ ...value, bindingId: 'binding-first' })],
+    [
+      'no test observation',
+      (value) =>
+        Object.fromEntries(Object.entries(value).filter(([key]) => key !== 'testObservation')),
+    ],
+    [
+      'more than twenty hits',
+      (value) => ({ ...value, hits: Array.from({ length: 21 }, () => value.hits[0]) }),
+    ],
+    [
+      'an oversized hit preview',
+      (value) => ({ ...value, hits: [{ ...value.hits[0], preview: 'x'.repeat(1025) }] }),
+    ],
+    ['a fractional hit line', (value) => ({ ...value, hits: [{ ...value.hits[0], line: 1.5 }] })],
+    [
+      'a textual exit code',
+      (value) => ({ ...value, testObservation: { ...value.testObservation, exitCode: '0' } }),
+    ],
+    [
+      'an unsplit command',
+      (value) => ({
+        ...value,
+        testObservation: { ...value.testObservation, command: 'node --test' },
+      }),
+    ],
+    [
+      'a malformed association digest',
+      (value) => ({ ...value, association: { ...value.association, digest: 'sha256:8' } }),
+    ],
+    ['a null placeholder', () => null],
+  ])('refuses a derived query carrying %s instead of displaying it', async (_name, corrupt) => {
+    vi.mocked(backendRequest).mockResolvedValue({
+      ...retainedTurn(),
+      derivedQuery: corrupt(retainedDerivedQuery()),
+    });
+    await expect(readTaskEvidence(query)).rejects.toThrow();
+    expect(backendRequest).toHaveBeenCalledOnce();
   });
 });

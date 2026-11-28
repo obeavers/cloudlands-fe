@@ -41,6 +41,37 @@ const readBasis = z.strictObject({
   scope: z.enum(['confirmedRuns', 'firstConfirmedTurnOnly']),
 });
 const next = z.strictObject({ contributions: cursor.nullable(), effects: cursor.nullable() });
+const gitObjectId = z.string().regex(/^[0-9a-f]{40}$/i);
+/** Intent-composed link from a run to a derived query; never a check, review, or completion. */
+const derivedQuery = z.strictObject({
+  authority: z.literal('intent-composed-evidence'),
+  provenance: z.literal('importedGitSnapshot'),
+  nativeTaskLinkage: z.literal(false),
+  source: z.strictObject({ commit: gitObjectId, tree: gitObjectId }),
+  derivedGeneration: id,
+  indexEpoch: counter,
+  queryVersion: counter,
+  ontologyVersion: id,
+  coverageComplete: z.boolean(),
+  truncated: z.boolean(),
+  hits: z
+    .array(
+      z.strictObject({
+        path: id,
+        line: counter.optional(),
+        // The daemon bounds previews in characters, so count code points, not UTF-16 units.
+        preview: z.string().refine((text) => [...text].length <= 1024),
+      }),
+    )
+    .max(20),
+  testObservation: z.strictObject({
+    command: z.array(z.string()),
+    exitCode: z.number().int().safe(),
+    logDigest: id,
+    fixedTestDigest: id,
+  }),
+  association: z.strictObject({ digest: z.string().regex(/^[0-9a-f]{64}$/), length: counter }),
+});
 
 export const TaskEvidenceRequestSchema = z.strictObject({
   workspaceId: id,
@@ -142,6 +173,7 @@ const TaskEvidenceResponseSchema = z.discriminatedUnion('kind', [
     settlement: unavailable,
     coverage: z.strictObject({ contributions: categoryCoverage, effects: categoryCoverage }),
     readBasis,
+    derivedQuery: derivedQuery.optional(),
   }),
 ]);
 export type TaskEvidenceResponse = z.infer<typeof TaskEvidenceResponseSchema>;

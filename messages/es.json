@@ -9452,5 +9452,22 @@
   "work_confirmation_unavailable_label": "La confirmación no está disponible en esta conexión.",
   "task_plan_path_label": "Ruta relativa",
   "task_plan_reference_label": "Referencia",
-  "task_evidence_moreEffects_label": "Siguiente página de efectos"
+  "task_evidence_moreEffects_label": "Siguiente página de efectos",
+  "task_evidence_query_label": "Consulta de código registrado (experimental)",
+  "task_evidence_query_description": "Intent compuso esta evidencia. No es una comprobación independiente, una revisión ni la finalización de la tarea.",
+  "task_evidence_queryCommit_label": "Commit de origen",
+  "task_evidence_queryTree_label": "Árbol de origen",
+  "task_evidence_queryGeneration_label": "Generación derivada",
+  "task_evidence_queryProvenance_label": "Procedencia",
+  "task_evidence_queryImportedSnapshot_label": "Instantánea de Git importada",
+  "task_evidence_queryCoverage_label": "Cobertura",
+  "task_evidence_queryCoverageComplete_label": "Completa",
+  "task_evidence_queryCoverageIncomplete_label": "Incompleta",
+  "task_evidence_queryResults_label": "Resultados",
+  "task_evidence_queryTruncated_label": "Truncados",
+  "task_evidence_queryNotTruncated_label": "Sin truncar",
+  "task_evidence_queryHits_label": "Coincidencias de la consulta",
+  "task_evidence_queryNoHits_description": "La consulta no registró coincidencias.",
+  "task_evidence_queryTest_label": "Observación de la prueba",
+  "task_evidence_queryExitCode_label": "Código de salida: {exitCode}"
 }

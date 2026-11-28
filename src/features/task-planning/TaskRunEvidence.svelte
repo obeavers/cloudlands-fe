@@ -378,6 +378,79 @@
             size="sm"
             onclick={() => nextCategory('effects')}>{m.task_evidence_moreEffects_label()}</Button
           >{/if}
+        {#if result.derivedQuery}
+          {@const query = result.derivedQuery}
+          {#snippet fact(label: string, value: string, code = false)}
+            <dt class="text-muted-foreground">{label}</dt>
+            <dd class={code ? 'type-code break-words' : undefined}>{value}</dd>
+          {/snippet}
+          <section
+            class="space-y-2 rounded border border-border p-3"
+            aria-label={m.task_evidence_query_label()}
+          >
+            <h4 class="type-body font-medium">{m.task_evidence_query_label()}</h4>
+            <p class="type-caption text-muted-foreground">{m.task_evidence_query_description()}</p>
+            <dl
+              class="type-caption grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1"
+            >
+              {@render fact(
+                m.task_evidence_queryCommit_label(),
+                query.source.commit.slice(0, 7),
+                true,
+              )}
+              {@render fact(m.task_evidence_queryTree_label(), query.source.tree.slice(0, 7), true)}
+              {@render fact(
+                m.task_evidence_queryGeneration_label(),
+                query.derivedGeneration.slice(0, 12),
+                true,
+              )}
+              {@render fact(
+                m.task_evidence_queryProvenance_label(),
+                m.task_evidence_queryImportedSnapshot_label(),
+              )}
+              {@render fact(
+                m.task_evidence_queryCoverage_label(),
+                query.coverageComplete
+                  ? m.task_evidence_queryCoverageComplete_label()
+                  : m.task_evidence_queryCoverageIncomplete_label(),
+              )}
+              {@render fact(
+                m.task_evidence_queryResults_label(),
+                query.truncated
+                  ? m.task_evidence_queryTruncated_label()
+                  : m.task_evidence_queryNotTruncated_label(),
+              )}
+            </dl>
+            <h5 class="type-caption font-medium">{m.task_evidence_queryHits_label()}</h5>
+            {#if query.hits.length === 0}
+              <p class="type-caption text-muted-foreground">
+                {m.task_evidence_queryNoHits_description()}
+              </p>
+            {:else}
+              <ul class="space-y-1">
+                {#each query.hits as hit}
+                  <li class="type-code">
+                    <span class="block break-words"
+                      >{hit.line === undefined ? hit.path : `${hit.path}:${hit.line}`}</span
+                    >
+                    <span class="block whitespace-pre-wrap break-words text-muted-foreground"
+                      >{hit.preview}</span
+                    >
+                  </li>
+                {/each}
+              </ul>
+            {/if}
+            <h5 class="type-caption font-medium">{m.task_evidence_queryTest_label()}</h5>
+            <div>
+              <p class="type-code break-words">{query.testObservation.command.join(' ')}</p>
+              <p class="type-caption">
+                {m.task_evidence_queryExitCode_label({
+                  exitCode: String(query.testObservation.exitCode),
+                })}
+              </p>
+            </div>
+          </section>
+        {/if}
         <p class="type-caption text-muted-foreground">{m.task_evidence_unlinked_description()}</p>
         <div class="flex flex-wrap gap-2">
           <Button variant="secondary" size="sm" onclick={runs}

@@ -96,3 +96,28 @@ export function retainedTurn(): TaskEvidenceRun {
     readBasis: { queryVersion: 1, sourceEventWatermark: 20, scope: 'firstConfirmedTurnOnly' },
   };
 }
+export function retainedDerivedQuery(): NonNullable<TaskEvidenceRun['derivedQuery']> {
+  return {
+    authority: 'intent-composed-evidence',
+    provenance: 'importedGitSnapshot',
+    nativeTaskLinkage: false,
+    source: { commit: `1a2b3c4${'5'.repeat(33)}`, tree: `9f8e7d6${'0'.repeat(33)}` },
+    derivedGeneration: 'durable-generation-0f1e2d3c',
+    indexEpoch: 3,
+    queryVersion: 1,
+    ontologyVersion: 'code-ontology-1',
+    coverageComplete: true,
+    truncated: false,
+    hits: [
+      { path: 'src/fees.js', line: 4, preview: '  return Math.round(amount * rate * 100) / 100;' },
+      { path: 'src/fees.js', preview: 'export function fee(amount, rate) {' },
+    ],
+    testObservation: {
+      command: ['node', '--test', 'test/fees.test.mjs'],
+      exitCode: 0,
+      logDigest: '6'.repeat(64),
+      fixedTestDigest: '7'.repeat(64),
+    },
+    association: { digest: '8'.repeat(64), length: 2048 },
+  };
+}

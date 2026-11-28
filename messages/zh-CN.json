@@ -9452,5 +9452,22 @@
   "work_confirmation_unavailable_label": "此连接无法进行确认。",
   "task_plan_path_label": "相对路径",
   "task_plan_reference_label": "参考",
-  "task_evidence_moreEffects_label": "下一页效果"
+  "task_evidence_moreEffects_label": "下一页效果",
+  "task_evidence_query_label": "已记录代码查询（实验性）",
+  "task_evidence_query_description": "此证据由 Intent 组合而成。它不是独立检查、审查或任务完成。",
+  "task_evidence_queryCommit_label": "源提交",
+  "task_evidence_queryTree_label": "源树",
+  "task_evidence_queryGeneration_label": "派生代次",
+  "task_evidence_queryProvenance_label": "来源",
+  "task_evidence_queryImportedSnapshot_label": "导入的 Git 快照",
+  "task_evidence_queryCoverage_label": "覆盖范围",
+  "task_evidence_queryCoverageComplete_label": "完整",
+  "task_evidence_queryCoverageIncomplete_label": "不完整",
+  "task_evidence_queryResults_label": "结果",
+  "task_evidence_queryTruncated_label": "已截断",
+  "task_evidence_queryNotTruncated_label": "未截断",
+  "task_evidence_queryHits_label": "查询命中",
+  "task_evidence_queryNoHits_description": "查询未记录任何命中。",
+  "task_evidence_queryTest_label": "测试观察",
+  "task_evidence_queryExitCode_label": "退出码：{exitCode}"
 }

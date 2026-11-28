@@ -9452,5 +9452,22 @@
   "work_confirmation_unavailable_label": "この接続では確認を利用できません。",
   "task_plan_path_label": "相対パス",
   "task_plan_reference_label": "参照",
-  "task_evidence_moreEffects_label": "次の効果ページ"
+  "task_evidence_moreEffects_label": "次の効果ページ",
+  "task_evidence_query_label": "記録されたコードのクエリ（実験的）",
+  "task_evidence_query_description": "この証拠は Intent が構成したものです。独立したチェック、レビュー、完了のいずれでもありません。",
+  "task_evidence_queryCommit_label": "ソースコミット",
+  "task_evidence_queryTree_label": "ソースツリー",
+  "task_evidence_queryGeneration_label": "派生世代",
+  "task_evidence_queryProvenance_label": "来歴",
+  "task_evidence_queryImportedSnapshot_label": "インポートされた Git スナップショット",
+  "task_evidence_queryCoverage_label": "カバレッジ",
+  "task_evidence_queryCoverageComplete_label": "完全",
+  "task_evidence_queryCoverageIncomplete_label": "不完全",
+  "task_evidence_queryResults_label": "結果",
+  "task_evidence_queryTruncated_label": "切り詰め済み",
+  "task_evidence_queryNotTruncated_label": "切り詰めなし",
+  "task_evidence_queryHits_label": "クエリのヒット",
+  "task_evidence_queryNoHits_description": "クエリのヒットは記録されていません。",
+  "task_evidence_queryTest_label": "テストの観測",
+  "task_evidence_queryExitCode_label": "終了コード: {exitCode}"
 }

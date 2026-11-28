@@ -1,8 +1,12 @@
 /** @vitest-environment jsdom */
-import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { warmImport } from '../../test/warm-import';
-import { retainedRuns, retainedTurn } from '../../test/fixtures/task-run-evidence';
+import {
+  retainedDerivedQuery,
+  retainedRuns,
+  retainedTurn,
+} from '../../test/fixtures/task-run-evidence';
 import {
   taskEvidenceAvailabilityRequested,
   taskEvidenceReadRequested,
@@ -35,6 +39,19 @@ async function openHistory() {
   await fireEvent.click(await screen.findByRole('button', { name: 'Recorded work' }));
   await screen.findByRole('button', { name: 'View first turn' });
 }
+async function openTurn(derivedQuery?: ReturnType<typeof retainedDerivedQuery>) {
+  dispatch.mockImplementation((action) => {
+    if (action.type === taskEvidenceAvailabilityRequested.type) return Promise.resolve(true);
+    if (action.payload[0].query.kind === 'runs') return Promise.resolve(retainedRuns());
+    return Promise.resolve(derivedQuery ? { ...retainedTurn(), derivedQuery } : retainedTurn());
+  });
+  await openHistory();
+  await fireEvent.click(screen.getByRole('button', { name: 'View first turn' }));
+  await screen.findByRole('button', { name: 'Back to runs' });
+}
+const recordedCodeQuery = { name: /recorded-code query/i };
+const abbreviates = (identity: string) => (text: string) =>
+  text.length > 0 && text.length < identity.length && identity.startsWith(text);
 describe('retained original run observations', () => {
   it('withholds the normal read option when its dedicated capability is missing', async () => {
     dispatch.mockResolvedValue(false);
@@ -177,5 +194,40 @@ describe('retained original run observations', () => {
     expect(
       dispatch.mock.calls.filter(([action]) => action.type === taskEvidenceReadRequested.type),
     ).toHaveLength(1);
+  });
+});
+describe('retained recorded-code query', () => {
+  it('shows shortened source identities, the query hits, and the test observation without offering an action', async () => {
+    const query = retainedDerivedQuery();
+    query.testObservation.exitCode = 137;
+    await openTurn(query);
+    const section = within(screen.getByRole('region', recordedCodeQuery));
+    for (const identity of [query.source.commit, query.source.tree, query.derivedGeneration]) {
+      expect(section.getByText(abbreviates(identity))).toBeTruthy();
+      expect(section.queryByText(identity)).toBeNull();
+    }
+    expect(section.getByText('src/fees.js:4')).toBeTruthy();
+    expect(section.getByText('return Math.round(amount * rate * 100) / 100;')).toBeTruthy();
+    expect(section.getByText('src/fees.js')).toBeTruthy();
+    expect(section.getByText('node --test test/fees.test.mjs')).toBeTruthy();
+    expect(section.getByText(/137/)).toBeTruthy();
+    expect(section.queryByRole('button')).toBeNull();
+  });
+  it('omits the query section when the run detail carries no association', async () => {
+    await openTurn();
+    expect(screen.queryByRole('region', recordedCodeQuery)).toBeNull();
+  });
+  it('reports coverage and truncation as sent instead of assuming a complete query', async () => {
+    const renderings = new Set<string | null>();
+    for (const sent of [
+      { coverageComplete: true, truncated: false },
+      { coverageComplete: false, truncated: false },
+      { coverageComplete: true, truncated: true },
+    ]) {
+      await openTurn({ ...retainedDerivedQuery(), ...sent });
+      renderings.add(screen.getByRole('region', recordedCodeQuery).textContent);
+      cleanup();
+    }
+    expect(renderings.size).toBe(3);
   });
 });

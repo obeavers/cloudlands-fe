@@ -9452,5 +9452,22 @@
   "work_confirmation_unavailable_label": "Confirmation is unavailable on this connection.",
   "task_plan_path_label": "Relative path",
   "task_plan_reference_label": "Reference",
-  "task_evidence_moreEffects_label": "Next effects page"
+  "task_evidence_moreEffects_label": "Next effects page",
+  "task_evidence_query_label": "Recorded-code query (experimental)",
+  "task_evidence_query_description": "Intent composed this evidence. It is not an independent check, review, or completion.",
+  "task_evidence_queryCommit_label": "Source commit",
+  "task_evidence_queryTree_label": "Source tree",
+  "task_evidence_queryGeneration_label": "Derived generation",
+  "task_evidence_queryProvenance_label": "Provenance",
+  "task_evidence_queryImportedSnapshot_label": "Imported Git snapshot",
+  "task_evidence_queryCoverage_label": "Coverage",
+  "task_evidence_queryCoverageComplete_label": "Complete",
+  "task_evidence_queryCoverageIncomplete_label": "Incomplete",
+  "task_evidence_queryResults_label": "Results",
+  "task_evidence_queryTruncated_label": "Truncated",
+  "task_evidence_queryNotTruncated_label": "Not truncated",
+  "task_evidence_queryHits_label": "Query hits",
+  "task_evidence_queryNoHits_description": "The query recorded no hits.",
+  "task_evidence_queryTest_label": "Test observation",
+  "task_evidence_queryExitCode_label": "Exit code: {exitCode}"
 }
